@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output (src-tauri/target and src-tauri/gen/schemas: see src-tauri/.gitignore)
+/build/
+/.svelte-kit/
+/package/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Anvil root folder of debug builds: downloaded programs, databases, certificates, settings
+/runtime/
+
+# Release archives, published on the GitHub releases page instead
+/release/
+
+# Local backup of the previous design
+/design-backup/
+
+# Environment files and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Logs
+*.log
+
+# Editors and tools
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.claude/
+*.swp
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini

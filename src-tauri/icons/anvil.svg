@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Anvil: an anvil with a glowing workpiece on its face and a few sparks -->
+  <defs>
+    <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B3347"/>
+      <stop offset="1" stop-color="#141925"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A6580"/>
+      <stop offset="0.45" stop-color="#4D5872"/>
+      <stop offset="1" stop-color="#2F374B"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="1" stop-color="#F3B340"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F3B340" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F3B340" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#chassis)"/>
+
+  <g transform="translate(0 14)">
+    <!-- Glow behind the workpiece -->
+    <ellipse cx="300" cy="164" rx="110" ry="62" fill="url(#glow)"/>
+
+    <!-- Anvil body: horn left, heel right, waist, flared base -->
+    <path fill="url(#iron)" d="
+      M 70 186
+      C 108 176, 132 174, 154 174
+      L 426 174
+      Q 436 174 436 184
+      L 436 228
+      Q 436 238 426 238
+      L 364 238
+      C 340 246, 332 266, 332 292
+      L 332 300
+      C 332 318, 362 326, 394 330
+      Q 404 332 404 342
+      L 404 362
+      Q 404 372 394 372
+      L 166 372
+      Q 156 372 156 362
+      L 156 342
+      Q 156 332 166 330
+      C 198 326, 228 318, 228 300
+      L 228 292
+      C 228 266, 220 250, 196 242
+      C 150 228, 112 204, 70 192
+      Z"/>
+
+    <!-- Polished face highlight -->
+    <rect x="160" y="174" width="270" height="10" rx="5" fill="#6E7A96"/>
+    <!-- Shadow line between face and waist -->
+    <rect x="196" y="238" width="168" height="8" rx="4" fill="#262D3D"/>
+    <!-- Base foot line -->
+    <rect x="172" y="354" width="216" height="8" rx="4" fill="#262D3D"/>
+
+    <!-- Glowing workpiece -->
+    <rect x="252" y="146" width="104" height="28" rx="10" fill="url(#hot)"/>
+
+    <!-- Sparks -->
+    <g stroke="#F7C460" stroke-width="10" stroke-linecap="round">
+      <line x1="270" y1="122" x2="256" y2="96"/>
+      <line x1="306" y1="116" x2="306" y2="84"/>
+      <line x1="342" y1="122" x2="358" y2="96"/>
+    </g>
+  </g>
+</svg>

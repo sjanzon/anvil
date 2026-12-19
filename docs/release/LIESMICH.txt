@@ -1,0 +1,110 @@
+Anvil 1.0.0 – Portabler Dev-Stack für Windows
+=============================================
+
+Anvil startet Apache, PHP, MariaDB, MySQL, PostgreSQL, phpMyAdmin, Adminer,
+Mailpit, Composer und Node.js auf deinem Rechner, ohne Installation und
+ohne Administratorrechte. Alles liegt im Ordner neben anvil.exe. Ordner
+verschieben, starten, fertig.
+
+
+Voraussetzungen
+---------------
+- Windows 10 oder 11 (64 Bit)
+- Microsoft Edge WebView2 (ist in Windows 11 und aktuellen Windows-10-
+  Versionen bereits enthalten)
+- Microsoft Visual C++ Runtime: Anvil prüft, ob sie vorhanden und aktuell
+  genug ist, und bietet bei Bedarf die Installation an.
+
+
+Erster Start
+------------
+1. Das Archiv in einen eigenen, leeren Ordner entpacken,
+   z. B. C:\Anvil (keine Pfade, die nur Lesezugriff erlauben, wie
+   C:\Program Files).
+2. anvil.exe starten. Eine kurze Einführung stellt die Bereiche vor.
+3. Unter "Pakete" die gewünschten Versionen von Apache, PHP, Datenbank usw.
+   herunterladen. Alternativ eine ZIP-Datei auf das Fenster ziehen oder in
+   den Ordner install\ legen; Anvil erkennt das Paket selbst.
+4. Unter "Dienste" die Server starten.
+
+Beim ersten Start legt Anvil neben anvil.exe diese Ordner an:
+
+  bin\        installierte Programme (Apache, PHP, Datenbanken, ...)
+  data\       Datenbankdateien, ein Ordner pro Versionsreihe
+  etc\        erzeugte Konfiguration (httpd.conf, php.ini, my.ini, SSL)
+  www\        deine Projekte
+  logs\       Protokolle aller Dienste
+  templates\  eigene Konfigurationsvorlagen (siehe README.txt dort)
+  install\    ZIP-Dateien hier ablegen = automatische Installation
+  tmp\        temporäre Dateien
+  anvil.json  alle Einstellungen
+
+
+Adressen
+--------
+  http://localhost                 Ordner www\
+  http://projekt.localhost         Ordner www\projekt\
+  http://localhost/phpmyadmin      phpMyAdmin (meldet sich als root an)
+  http://localhost/adminer         Adminer (MariaDB, MySQL, PostgreSQL)
+  http://localhost:8025            Mailpit (abgefangene E-Mails)
+  SMTP für PHP-Mails               localhost:1025
+  MariaDB / MySQL                  localhost:3306, Benutzer root
+  PostgreSQL                       localhost:5432, Benutzer postgres
+
+Jeder Ordner in www\ ist automatisch eine eigene Seite unter
+name.localhost, ohne Eintrag in der hosts-Datei.
+HTTPS lässt sich in den Einstellungen einschalten. Anvil erzeugt dafür eine
+eigene lokale Zertifizierungsstelle; Windows fragt einmal nach, ob ihr
+vertraut werden soll.
+Die Ports (Standard: 80, 443, 3306, 5432, 1025, 8025) sind unter "Dienste"
+änderbar. MariaDB und MySQL nutzen beide Port 3306; sollen sie parallel
+laufen, braucht einer einen anderen Port. PostgreSQL läuft unabhängig davon.
+
+
+Die Bereiche
+------------
+  Dienste        Server einzeln oder alle starten (Strg+Umschalt+S),
+                 Version und Port wählen, nicht benötigte ausblenden
+  Projekte       Projekte anlegen und im Browser, Explorer, Terminal oder
+                 VS Code öffnen; eingebauter Datei-Editor mit Tabs,
+                 Syntax-Hervorhebung und Suchen/Ersetzen
+  Logs           alle Logdateien live, mit Filter und Hervorhebung
+  Apache         httpd.conf-Werte und Module per Häkchen
+  PHP            php.ini-Werte, Extensions und Xdebug (wird passend zur
+                 PHP-Version heruntergeladen)
+  Datenbanken    my.ini- und PostgreSQL-Werte, Abfrage-Logs, Datenordner
+                 einer Versionsreihe löschen (z. B. für ein Downgrade)
+  Pakete         Versionen installieren, aktualisieren und entfernen
+  Einstellungen  Darstellung, Sprache, Programmstart, HTTPS, Offline-Modus
+
+Jede Seite hat eine ausführliche Hilfe (Fragezeichen neben dem Titel oder
+F1). Strg+1 bis Strg+8 wechseln direkt zwischen den Seiten.
+
+
+Gut zu wissen
+-------------
+- Das Fenster schließen blendet Anvil nur in den Infobereich (Tray) aus,
+  die Dienste laufen weiter. "Anvil beenden" im Tray-Menü beendet Anvil und
+  alle Dienste.
+- "Mit Windows starten" trägt Anvil für den aktuellen Benutzer in den
+  Autostart ein (ohne Administratorrechte).
+- Das Terminal in Anvil hat PHP, Composer, Node.js und die Datenbank-
+  Clients der gewählten Versionen im PATH, ohne den System-PATH zu
+  verändern.
+- Anvil schreibt httpd.conf, php.ini und my.ini bei jedem Start neu.
+  Änderungen in der Oberfläche greifen nach einem Neustart des Dienstes;
+  ein Hinweis bietet ihn direkt an. Für weitergehende Anpassungen gibt es
+  eigene Vorlagen in templates\.
+- Im Offline-Modus greift Anvil nie auf das Internet zu. ZIP-Dateien lassen
+  sich weiterhin per Drag & Drop oder über install\ installieren.
+
+
+Deinstallieren
+--------------
+Anvil beenden und den Ordner löschen. Falls aktiviert, vorher in den
+Einstellungen "Mit Windows starten" ausschalten und beim HTTPS-Zertifikat
+"Vertrauen entziehen" wählen.
+
+
+Lizenz: GPL-3.0-or-later, Quellcode: https://github.com/sjanzon/anvil
+Die Lizenztexte stehen in LICENSE.txt und THIRD-PARTY-LICENSES.txt.

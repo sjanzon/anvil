@@ -1,0 +1,362 @@
+/* Shared layout of the config pages (PHP, Apache, databases).
+   Included globally, hence everything under .config-page. */
+.config-page {
+  display: contents;
+
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  header p {
+    margin: 0.2rem 0 0;
+    font-size: var(--t-base);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: var(--t-title);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .version {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--t-small);
+    color: var(--faint);
+  }
+
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--line-hi);
+    border-radius: var(--r-unit);
+    color: var(--muted);
+    font-size: var(--t-base);
+  }
+  .empty p {
+    margin: 0;
+  }
+
+  .pending {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.6rem 0.55rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--heat-3) 30%, var(--line));
+    border-radius: 11px;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--heat-3) 10%, transparent), transparent 60%),
+      var(--face);
+    box-shadow: inset 3px 0 0 var(--heat-3);
+    font-size: var(--t-base);
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  h3 {
+    margin: 0.9rem 0 0.45rem;
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--faint);
+  }
+  .label p {
+    margin: 0.2rem 0 0;
+    font-size: var(--t-base);
+    color: var(--muted);
+  }
+  .label .btn {
+    margin-top: 0.75rem;
+  }
+  .btn.small {
+    height: 1.75rem;
+    padding: 0 0.6rem;
+    border-radius: 7px;
+    font-size: var(--t-small);
+  }
+  .body {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .tools {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .plain {
+    margin: 0;
+    font-size: var(--t-base);
+  }
+  .note {
+    margin: 0.35rem 0 0;
+    font-size: var(--t-small);
+    color: var(--faint);
+  }
+  .footer {
+    margin: 0;
+  }
+  .warn {
+    margin: -0.3rem 0 0;
+    font-size: var(--t-small);
+    color: var(--amber);
+  }
+
+  fieldset {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  fieldset:disabled {
+    opacity: 0.45;
+  }
+  .grid-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .caption {
+    padding-top: 0.45rem;
+    font-size: var(--t-small);
+    color: var(--faint);
+  }
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.4rem;
+  }
+
+  /* Input fields */
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.6rem 0.75rem;
+  }
+  .inputs label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: var(--t-small);
+    color: var(--faint);
+  }
+  .inputs .wide {
+    grid-column: span 2;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="search"] {
+    height: 2rem;
+    min-width: 0;
+    padding: 0 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--rail);
+    font-family: var(--mono);
+    font-size: var(--t-base);
+    box-shadow: inset 0 1px 2px var(--edge-lo);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  input:hover:not(:disabled) {
+    border-color: var(--line-hi);
+  }
+  input:focus-visible {
+    outline: none;
+    border-color: var(--heat-3);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--heat-3) 22%, transparent);
+  }
+  input::placeholder {
+    color: var(--faint);
+    font-family: var(--ui);
+  }
+  .filter {
+    width: 14rem;
+    font-family: var(--ui) !important;
+  }
+
+  /* Toggle switches */
+  .switches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--t-base);
+    cursor: pointer;
+  }
+  .switch strong {
+    font-weight: 600;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .track {
+    position: relative;
+    width: 2.3rem;
+    height: 1.3rem;
+    border-radius: 999px;
+    background: var(--rail);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 2px var(--edge-lo);
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .track::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: -0.475rem;
+    border-radius: 50%;
+    background: var(--muted);
+    transition:
+      transform 0.35s var(--ease-out),
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .switch input:checked + .track {
+    background: color-mix(in srgb, var(--heat-3) 22%, var(--rail));
+    border-color: color-mix(in srgb, var(--heat-3) 60%, var(--line));
+    box-shadow: 0 0 12px -2px var(--ember-shadow);
+  }
+  .switch input:checked + .track::after {
+    transform: translateX(1rem);
+    background: var(--glow);
+    box-shadow: 0 0 8px var(--ember-shadow);
+  }
+  .switch input:focus-visible + .track {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Checkboxes for extensions and modes */
+  .extensions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.4rem;
+  }
+  .check {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--face);
+    box-shadow: inset 0 1px 0 var(--edge-hi);
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .check:hover {
+    border-color: var(--line-hi);
+  }
+  fieldset:disabled .check {
+    cursor: default;
+  }
+  .check:has(input:checked) {
+    border-color: color-mix(in srgb, var(--heat-3) 45%, var(--line));
+    background:
+      radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--heat-3) 10%, transparent), transparent 70%),
+      var(--face);
+  }
+  .check input {
+    margin: 0.15rem 0 0;
+    accent-color: var(--heat-3);
+  }
+  .check > span {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .check code {
+    padding: 0;
+    background: none;
+    font-size: var(--t-base);
+  }
+  .check small {
+    font-size: var(--t-small);
+    color: var(--muted);
+  }
+  .check em {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    font-style: normal;
+    font-size: 0.6875rem;
+    color: var(--faint);
+  }
+
+  .segmented {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--rail);
+  }
+  .segmented button {
+    height: 1.9rem;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font-size: var(--t-base);
+    font-weight: 500;
+    transition:
+      color 0.15s,
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  .segmented button:hover:not(:disabled) {
+    color: var(--text);
+  }
+  .segmented button.active {
+    background: var(--face-hi);
+    color: var(--text);
+    box-shadow:
+      inset 0 1px 0 var(--edge-hi),
+      0 1px 2px var(--edge-lo);
+  }
+}

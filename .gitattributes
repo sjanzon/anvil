@@ -1,0 +1,6 @@
+* text=auto
+*.ico binary
+*.icns binary
+*.png binary
+# Read by Windows users in Notepad, shipped in the release archive
+docs/release/*.txt text eol=crlf
